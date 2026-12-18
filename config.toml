@@ -1,0 +1,154 @@
+# Everything that is data rather than code. Timetables live in extracted/*.csv.
+# Dates are ASSUMED: the source image only says "berkuat kuasa Disember 2026".
+
+[agency]
+agency_id = "ECRL"
+agency_name = "ECRL (EOSB)"
+agency_url = "https://www.ecrl.com.my"
+agency_timezone = "Asia/Kuala_Lumpur"
+agency_lang = "ms"
+
+[route]
+route_id = "ECRL"
+route_short_name = "ECRL"
+route_long_name = "East Coast Rail Link"
+route_type = 2
+
+[feed_info]
+feed_publisher_name = "ecrl-gtfs (unofficial)"
+feed_publisher_url = "https://www.ecrl.com.my"
+feed_lang = "ms"
+feed_start_date = "2026-12-01"   # ASSUMED
+feed_end_date = "2027-03-31"     # ASSUMED
+feed_version = "2026-12"
+
+# direction_id 0 = to Kota Bharu, 1 = to Gombak.
+[[timetables]]
+file = "extracted/20261201-to-kota-bharu.csv"
+direction_id = 0
+headsign = "Kota Bharu"
+
+[[timetables]]
+file = "extracted/20261201-to-gombak.csv"
+direction_id = 1
+headsign = "Terminal Bersepadu Gombak"
+
+# Days: mon..sun. Source labels: Khamis-Ahad = Thu-Sun, Jumaat-Ahad = Fri-Sun,
+# Jumaat-Isnin = Fri-Mon. Unlabelled trains are daily.
+[[services]]
+service_id = "DAILY"
+days = ["mon","tue","wed","thu","fri","sat","sun"]
+[[services]]
+service_id = "THU_SUN"
+days = ["thu","fri","sat","sun"]
+[[services]]
+service_id = "FRI_SUN"
+days = ["fri","sat","sun"]
+[[services]]
+service_id = "FRI_MON"
+days = ["mon","fri","sat","sun"]
+
+# Trains not listed here default to DAILY.
+[trip_services]
+M312 = "THU_SUN"
+K22 = "FRI_SUN"
+K21 = "FRI_SUN"
+M311 = "FRI_MON"
+
+# Coordinates: centre of the OSM station way (osm_way), via Overpass, 2026-12-18.
+[[stops]]
+stop_id = "ECRL-TBG"
+stop_name = "Terminal Bersepadu Gombak"
+stop_lat = 3.2322182
+stop_lon = 101.7233586
+osm_way = 1271620656
+[[stops]]
+stop_id = "ECRL-BEN"
+stop_name = "Bentong"
+stop_lat = 3.4781004
+stop_lon = 101.913123
+osm_way = 1420665849
+[[stops]]
+stop_id = "ECRL-TEM"
+stop_name = "Temerloh"
+stop_lat = 3.4435475
+stop_lon = 102.3189938
+osm_way = 1445447941
+[[stops]]
+stop_id = "ECRL-MAR"
+stop_name = "Maran"
+stop_lat = 3.5406579
+stop_lon = 102.6633073
+osm_way = 1445446174
+[[stops]]
+stop_id = "ECRL-PBS"
+stop_name = "Paya Besar"
+stop_lat = 3.7467039
+stop_lon = 103.1219229
+osm_way = 1445442807
+[[stops]]
+stop_id = "ECRL-KSA"
+stop_name = "Kota SAS"
+stop_lat = 3.8652784
+stop_lon = 103.2942919
+osm_way = 1474733007
+[[stops]]
+stop_id = "ECRL-KPC"
+stop_name = "Kuantan Port City"
+stop_lat = 3.9688628
+stop_lon = 103.3455622
+osm_way = 1445439948
+[[stops]]
+stop_id = "ECRL-CHE"
+stop_name = "Cherating"
+stop_lat = 4.1521565
+stop_lon = 103.3749841
+osm_way = 1413625416
+[[stops]]
+stop_id = "ECRL-CHU"
+stop_name = "Chukai"
+stop_lat = 4.2490572
+stop_lon = 103.3826385
+osm_way = 1413624824
+[[stops]]
+stop_id = "ECRL-KEM"
+stop_name = "Kemasik"
+stop_lat = 4.5028689
+stop_lon = 103.4219992
+osm_way = 1413624129
+[[stops]]
+stop_id = "ECRL-DUN"
+stop_name = "Dungun"
+stop_lat = 4.73413
+stop_lon = 103.3877615
+osm_way = 1413623502
+[[stops]]
+stop_id = "ECRL-KTE"
+stop_name = "Kuala Terengganu"
+stop_lat = 5.1732796
+stop_lon = 103.0977656
+osm_way = 1413622351
+[[stops]]
+stop_id = "ECRL-BPM"
+stop_name = "Bandar Permaisuri"
+stop_lat = 5.5208384
+stop_lon = 102.7381369
+osm_way = 1413621905
+[[stops]]
+stop_id = "ECRL-JER"
+stop_name = "Jerteh"
+stop_lat = 5.7010154
+stop_lon = 102.4832117
+osm_way = 1413621170
+[[stops]]
+stop_id = "ECRL-PPU"
+stop_name = "Pasir Puteh"
+stop_lat = 5.8064816
+stop_lon = 102.3677301
+osm_way = 1413620352
+[[stops]]
+stop_id = "ECRL-KBH"
+stop_name = "Kota Bharu"
+stop_lat = 6.0513736
+stop_lon = 102.2326442
+osm_way = 1413619977
