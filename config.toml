@@ -2,8 +2,8 @@
 # Dates are ASSUMED: the source image only says "berkuat kuasa Disember 2026".
 
 [agency]
-agency_id = "ECRL"
-agency_name = "ECRL (EOSB)"
+agency_id = "MRL"
+agency_name = "Malaysia Rail Link Sdn Bhd"
 agency_url = "https://www.ecrl.com.my"
 agency_timezone = "Asia/Kuala_Lumpur"
 agency_lang = "ms"
@@ -16,9 +16,9 @@ route_type = 2
 
 [feed_info]
 feed_publisher_name = "ecrl-gtfs (unofficial)"
-feed_publisher_url = "https://www.ecrl.com.my"
+feed_publisher_url = "https://github.com/ethanc8/ecrl-gtfs"
 feed_lang = "ms"
-feed_start_date = "2026-12-01"   # ASSUMED
+feed_start_date = "2026-12-12"
 feed_end_date = "2027-03-31"     # ASSUMED
 feed_version = "2026-12"
 
