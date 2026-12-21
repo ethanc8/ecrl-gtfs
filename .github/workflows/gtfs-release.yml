@@ -35,6 +35,25 @@ jobs:
       - name: Build GTFS feed
         run: pixi run build
 
+      - name: Build pfaedle-rs
+        run: |
+          git clone --depth 1 https://github.com/catenarytransit/pfaedle-rs "$RUNNER_TEMP/pfaedle-rs"
+          pixi run cargo build --release --manifest-path "$RUNNER_TEMP/pfaedle-rs/Cargo.toml"
+
+      - name: Download OSM rail extract
+        run: |
+          wget -q https://github.com/catenarytransit/osm-filter/releases/download/latest/railonly-malaysia-latest.osm.pbf -O "$RUNNER_TEMP/osm.pbf"
+          ls -lh "$RUNNER_TEMP/osm.pbf"
+
+      - name: Add shapes with pfaedle-rs
+        run: |
+          mkdir build/pfaedled
+          cp build/*.txt build/pfaedled/
+          "$RUNNER_TEMP/pfaedle-rs/target/release/pfaedle-rs" -g build/pfaedled -o "$RUNNER_TEMP/osm.pbf" --mots rail --write-colors
+          test -s build/pfaedled/shapes.txt
+          rm -f build/ecrl-gtfs.zip
+          (cd build/pfaedled && zip -9 -r ../ecrl-gtfs.zip .)
+
       - name: Read the feed's effective date range
         id: dates
         run: |
@@ -54,6 +73,7 @@ jobs:
           body: |
             Unofficial East Coast Rail Link (ECRL) GTFS feed, effective
             ${{ steps.dates.outputs.start }} through ${{ steps.dates.outputs.end }},
-            built from the timetables in `extracted/` at commit ${{ github.sha }}.
+            built from the timetables in `extracted/` at commit ${{ github.sha }},
+            with shapes added by pfaedle-rs from OpenStreetMap data.
           files: build/ecrl-gtfs.zip
           make_latest: true
